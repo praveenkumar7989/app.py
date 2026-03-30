@@ -1,0 +1,61 @@
+import streamlit as st
+import matplotlib.pyplot as plt
+import numpy as np
+
+st.title("⚡ Ohm's Law Virtual Lab")
+
+st.header("🧪 Experiment")
+
+# Inputs
+voltage = st.slider("Voltage (V)", 0.0, 100.0, 10.0)
+resistance = st.slider("Resistance (Ω)", 1.0, 100.0, 10.0)
+
+# Calculate
+current = voltage / resistance
+
+st.write(f"### Current (I) = {current:.2f} Amperes")
+
+# Graph
+v = np.linspace(0, voltage, 50)
+i = v / resistance
+
+fig, ax = plt.subplots()
+ax.plot(v, i)
+ax.set_xlabel("Voltage (V)")
+ax.set_ylabel("Current (I)")
+ax.set_title("V vs I Graph")
+
+st.pyplot(fig)
+
+# Sections
+st.header("📌 Aim")
+st.write("To verify Ohm’s Law by calculating current for given voltage and resistance.")
+
+st.header("📖 Theory")
+st.write("Ohm’s Law states that current flowing through a conductor is directly proportional to the voltage and inversely proportional to resistance.")
+
+st.latex("I = \\frac{V}{R}")
+
+st.header("⚙️ Experiment Procedure")
+st.write("""
+1. Select voltage value  
+2. Select resistance value  
+3. Click and observe current  
+4. Analyze graph  
+""")
+
+st.header("📊 Result")
+st.write("The current increases with voltage and decreases with resistance, verifying Ohm’s Law.")
+
+st.header("🧠 Quiz")
+
+q1 = st.radio("Ohm’s Law formula is:", ["I = V × R", "I = V / R", "I = R / V"])
+if q1 == "I = V / R":
+    st.success("Correct!")
+elif q1:
+    st.error("Wrong answer")
+
+st.header("💬 Feedback")
+feedback = st.text_area("Enter your feedback")
+if st.button("Submit"):
+    st.success("Thank you for your feedback!")
